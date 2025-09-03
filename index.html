@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Wishes</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins&display=swap" rel="stylesheet">
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: linear-gradient(270deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+        background-size: 800% 800%;
+        animation: gradientMove 12s ease infinite;
+        overflow: hidden;
+    }
+    @keyframes gradientMove {
+        0% {background-position: 0% 50%;}
+        50% {background-position: 100% 50%;}
+        100% {background-position: 0% 50%;}
+    }
+    .card {
+        background: rgba(255, 255, 255, 0.95);
+        width: 90%;
+        max-width: 400px;
+        padding: 30px;
+        text-align: center;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        animation: popIn 1s ease-out;
+        position: relative;
+        z-index: 10;
+    }
+    @keyframes popIn {
+        from {transform: scale(0.7); opacity: 0;}
+        to {transform: scale(1); opacity: 1;}
+    }
+    h1 {
+        color: #ff4b6e;
+        font-family: 'Dancing Script', cursive;
+        font-size: 36px;
+        margin-bottom: 15px;
+    }
+    p {
+        color: #333;
+        font-size: 18px;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+    button {
+        padding: 12px 25px;
+        border: none;
+        border-radius: 8px;
+        background: #ff4b6e;
+        color: #fff;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    button:hover {
+        background: #ff6f91;
+        transform: scale(1.05);
+    }
+    button:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+    }
+
+    /* Floating balloons */
+    .balloon {
+        position: absolute;
+        width: 40px;
+        height: 60px;
+        background: #ff6f91;
+        border-radius: 50% 50% 45% 45%;
+        animation: float 8s ease-in-out infinite;
+        opacity: 0.7;
+    }
+    .balloon::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 2px;
+        height: 20px;
+        background: #555;
+    }
+    @keyframes float {
+        0% {transform: translateY(100vh) rotate(0deg);}
+        50% {transform: translateY(50vh) rotate(10deg);}
+        100% {transform: translateY(-10vh) rotate(-10deg);}
+    }
+</style>
+</head>
+<body>
+    <!-- Balloons -->
+    <div class="balloon" style="left: 10%; background:#ff4b6e; animation-delay: 0s;"></div>
+    <div class="balloon" style="left: 40%; background:#ff9a9e; animation-delay: 2s;"></div>
+    <div class="balloon" style="left: 70%; background:#ff6f91; animation-delay: 4s;"></div>
+    <div class="balloon" style="left: 85%; background:#fad0c4; animation-delay: 6s;"></div>
+
+<div class="card">
+    <h1 id="title">🎉 Happy Birthday! 🎉</h1>
+    <p id="wish">Har pal tera roshan ho, har din tera khushiyon se bhara ho!</p>
+    <button id="nextBtn" onclick="nextWish()">Next ➡</button>
+</div>
+
+<script>
+    const wishes = [
+        {title:"🎂 Happy Birthday! 🎂", text:"Tere chehre ki muskaan hamesha barkarar rahe, khushiyaan teri zindagi ka hissa ban kar aayein!"},
+        {title:"🎈 Celebrate Your Day! 🎈", text:"Dua hai meri, har din tere liye ek nayi umeed aur ek nayi khushi le kar aaye!"},
+        {title:"✨ Shine Always! ✨", text:"Janamdin mubarak ho dost! Hamesha muskurate raho aur apne sapne poore karo!"},
+        {title:"🎁 Special For You 🎁", text:"Aaj ka din tere liye khushiyon ka tofa lekar aaye, dher saari blessings ke saath!"}
+    ];
+
+    let index = 0;
+    function nextWish(){
+        index++;
+        if(index < wishes.length){
+            document.getElementById("title").innerText = wishes[index].title;
+            document.getElementById("wish").innerText = wishes[index].text;
+        } else {
+            document.getElementById("title").innerText = "🎉 Thank You! 🎉";
+            document.getElementById("wish").innerText = "Tumne meri wishes dekhi, mujhe khushi hui! 🎂 Enjoy your day!";
+            document.getElementById("nextBtn").disabled = true;
+        }
+    }
+</script>
+</body>
+</html>
